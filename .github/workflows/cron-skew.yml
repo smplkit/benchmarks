@@ -18,8 +18,8 @@ jobs:
             "data": {
               "type": "measurement",
               "attributes": {
-                "run": "768a3616-769d-408a-93cb-a04d3e0ac219",
-                "subject": "4cb422f8-168f-46fb-b074-177d62d803b1",
+                "run": "run-96135dcd",
+                "subject": "github-actions",
                 "metrics": {}
               }
             }
