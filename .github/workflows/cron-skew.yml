@@ -3,7 +3,7 @@ name: cron-skew
 on:
   workflow_dispatch:
   schedule:
-    - cron: "*/2 * * * *"
+    - cron: "*/5 * * * *"
 
 jobs:
   measure:
