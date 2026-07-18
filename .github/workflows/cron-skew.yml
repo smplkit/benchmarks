@@ -8,19 +8,55 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Post measurement
-        run: |
-          curl -sS -X POST https://app.smplmark.org/api/v1/measurements \
-            -H "Content-Type: application/vnd.api+json" \
-            -H "Authorization: Bearer $SMPLMARK_API_KEY" \
-            -d '{
-              "data": {
-                "type": "measurement",
-                "attributes": {
-                  "run": "768a3616-769d-408a-93cb-a04d3e0ac219",
-                  "subject": "4cb422f8-168f-46fb-b074-177d62d803b1",
-                  "metrics": {}
-                }
-              }
-            }'
         env:
           SMPLMARK_API_KEY: ${{ secrets.SMPLMARK_API_KEY }}
+        run: |
+          URL="https://app.smplmark.org/api/v1/measurements"
+          BODY='{
+            "data": {
+              "type": "measurement",
+              "attributes": {
+                "run": "768a3616-769d-408a-93cb-a04d3e0ac219",
+                "subject": "4cb422f8-168f-46fb-b074-177d62d803b1",
+                "metrics": {}
+              }
+            }
+          }'
+
+          RESP_HEADERS="$(mktemp)"
+          RESP_BODY="$(mktemp)"
+          HTTP_STATUS="$(curl -sS -X POST "$URL" \
+            -H "Content-Type: application/vnd.api+json" \
+            -H "Authorization: Bearer $SMPLMARK_API_KEY" \
+            -D "$RESP_HEADERS" \
+            -o "$RESP_BODY" \
+            -w '%{http_code}' \
+            -d "$BODY")"
+
+          {
+            echo "## cron-skew measurement"
+            echo ""
+            echo "### Request"
+            echo '```http'
+            echo "POST $URL"
+            echo "Content-Type: application/vnd.api+json"
+            echo "Authorization: Bearer ***"
+            echo ""
+            echo "$BODY"
+            echo '```'
+            echo ""
+            echo "### Response — HTTP $HTTP_STATUS"
+            echo '```http'
+            cat "$RESP_HEADERS"
+            echo '```'
+            echo '```json'
+            cat "$RESP_BODY"
+            echo ""
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          # Fail the step if the request did not succeed (2xx)
+          case "$HTTP_STATUS" in
+            2*) ;;
+            *) echo "Request failed with HTTP $HTTP_STATUS"; exit 1 ;;
+          esac
