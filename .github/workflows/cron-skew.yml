@@ -1,0 +1,26 @@
+name: cron-skew
+
+on:
+  workflow_dispatch:
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Post measurement
+        run: |
+          curl -sS -X POST https://app.smplmark.org/api/v1/measurements \
+            -H "Content-Type: application/vnd.api+json" \
+            -H "Authorization: Bearer $SMPLMARK_API_KEY" \
+            -d '{
+              "data": {
+                "type": "measurement",
+                "attributes": {
+                  "run": "768a3616-769d-408a-93cb-a04d3e0ac219",
+                  "subject": "4cb422f8-168f-46fb-b074-177d62d803b1",
+                  "metrics": {}
+                }
+              }
+            }'
+        env:
+          SMPLMARK_API_KEY: ${{ secrets.SMPLMARK_API_KEY }}
