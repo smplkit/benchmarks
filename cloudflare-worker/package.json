@@ -1,0 +1,14 @@
+{
+  "name": "smplmark-cron-skew-worker",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Cloudflare Worker that posts an hourly cron-skew measurement to smplmark.org (subject: cloudflare-workers).",
+  "scripts": {
+    "dev": "wrangler dev --test-scheduled",
+    "deploy": "wrangler deploy",
+    "tail": "wrangler tail"
+  },
+  "devDependencies": {
+    "wrangler": "^4.86.0"
+  }
+}
