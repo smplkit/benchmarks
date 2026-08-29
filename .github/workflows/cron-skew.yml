@@ -2,8 +2,9 @@ name: cron-skew
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "0 * * * *"
+  # disabling due to wind-down of smplkit
+  # schedule:
+  #   - cron: "0 * * * *"
 
 jobs:
   measure:
