@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 // Cloudflare Worker: hourly smplmark.org cron-skew measurement sender.
 //
 // A Cron Trigger fires scheduled() at the top of every hour (see the
